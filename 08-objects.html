@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Objects</title>
+</head>
+
+<body>
+
+  <script>
+  // Create an object called product
+  const product = {
+    name:'scocks',
+    price: 1090,
+  };
+  console.log(product);
+
+  // Access object properties
+  console.log(product.name);
+  console.log(product.price);
+
+  // Change the value of a property
+  product.price = 1200; // updating price
+  console.log(product.price);
+
+  // Add a new property to the object
+  product.category = 'clothing'; // adding new property
+  console.log(product);
+
+  // Remove a property from the object
+  delete product.category; // deleting property
+  console.log(product);
+
+
+  // Create an object with nested details and a function
+  const product2  ={
+    name: 'shirt',
+    'delivery-time': '1 day',
+    rating: {
+      starts: 4.5,
+      count: 87
+    },
+    fun: function function1(){
+      console.log('function inside object')
+    }
+
+    
+  };
+    
+  
+  
+
+  console.log(product2) // entire object
+  console.log(product2.name); // dot notation
+  console.log(product2 ['name']); // bracket notation 
+  // Use bracket notation for properties with special characters
+  console.log(product2['delivery-time']); // bracket notation for property with hyphen which is not valid for dot notation
+  
+  console.log(product2.rating.starts); // accessing nested object property using dot notation
+  product2.fun(); // calling function inside object
+
+
+  //Jave script object vs JSON - Json does not support functions and does not allow trailing commas,also, double quotes are required for JSON property names and string values
+  //Json is universal data format used for data exchange between server and client, while JS only exist in JS
+
+
+  // Convert JavaScript Object to JSON string
+  console.log(JSON.stringify(product2)); // converting JS object to JSON string
+
+  const jsonString = JSON.stringify(product2);
+  // Convert JSON string back to JavaScript Object
+  const parsedObject = JSON.parse(jsonString); // converting JSON string back to JS object
+  console.log(parsedObject);
+
+
+ //Variables values will remove when we refresh the page so we have to store in the loacal storage 
+ // Save data in the browser (Local Storage) so it stays after refresh
+ localStorage.setItem('name','Randika')
+
+ // JavaScript automatically handles string properties (Auto-boxing)
+ console.log('hello'.length) //auto boxing to string
+ console.log('hello'.toUpperCase()) 
+ console.log('hello'.toLowerCase())
+
+ const object1 ={
+  message:'hello'
+ }
+
+ // Copy by reference (both variables point to the same object in memory)
+ const object2 = object1 // object referencing
+
+ const object3 ={
+  message:'Good Job!'
+
+ };
+ // Objects compare by reference (memory address), not value
+ console.log(object1 === object3) // false (different objects)
+ console.log(object1 === object2) // true (same object)
+
+const object4 ={
+  message:'Good Job!',
+  price: 897
+
+ };
+
+ //const message = object4.message
+ // Destructuring shortcut: take properties out of object into variables
+ const {message,price} = object4;
+ console.log(message);
+ console.log(price);
+ 
+const object5 = {
+  //message:message
+  // Shorthand property syntax (if variable name matches property name)
+  message,
+  // method:function function1(){
+  //   console.log('method')
+  // }
+  // Shorthand method syntax
+  method(){
+    console.log('method')
+  
+  }
+}
+console.log(object5)
+object5.method();
+
+
+  </script>
+
+</body>
+
+ 
+</html>
